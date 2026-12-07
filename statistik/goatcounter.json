@@ -1,46 +1,14 @@
 {
- "abgerufen": "2026-12-06T12:07Z",
+ "abgerufen": "2026-12-07T13:44Z",
  "zeitraum": [
-  "2026-11-08",
-  "2026-12-06"
+  "2026-11-09",
+  "2026-12-07"
  ],
  "gesamt": {
-  "total": 1838,
+  "total": 1847,
   "total_events": 0,
-  "total_utc": 1836,
+  "total_utc": 1846,
   "stats": [
-   {
-    "day": "2026-11-08",
-    "hourly": [
-     0,
-     2,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     1,
-     0,
-     0,
-     1,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "daily": 4,
-    "weekly": 290,
-    "monthly": 1446
-   },
    {
     "day": "2026-11-09",
     "hourly": [
@@ -69,7 +37,9 @@
      0,
      0
     ],
-    "daily": 29
+    "daily": 29,
+    "weekly": 308,
+    "monthly": 1442
    },
    {
     "day": "2026-11-10",
@@ -249,8 +219,7 @@
      0,
      0
     ],
-    "daily": 22,
-    "weekly": 558
+    "daily": 22
    },
    {
     "day": "2026-11-16",
@@ -280,7 +249,8 @@
      1,
      0
     ],
-    "daily": 66
+    "daily": 66,
+    "weekly": 559
    },
    {
     "day": "2026-11-17",
@@ -460,8 +430,7 @@
      0,
      0
     ],
-    "daily": 23,
-    "weekly": 444
+    "daily": 23
    },
    {
     "day": "2026-11-23",
@@ -491,7 +460,8 @@
      7,
      1
     ],
-    "daily": 103
+    "daily": 103,
+    "weekly": 447
    },
    {
     "day": "2026-11-24",
@@ -671,8 +641,7 @@
      1,
      0
     ],
-    "daily": 26,
-    "weekly": 546
+    "daily": 26
    },
    {
     "day": "2026-11-30",
@@ -702,7 +671,8 @@
      2,
      6
     ],
-    "daily": 128
+    "daily": 128,
+    "weekly": 533
    },
    {
     "day": "2026-12-01",
@@ -733,7 +703,7 @@
      0
     ],
     "daily": 154,
-    "monthly": 392
+    "monthly": 405
    },
    {
     "day": "2026-12-02",
@@ -863,6 +833,36 @@
      0,
      0,
      0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     2,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "daily": 13
+   },
+   {
+    "day": "2026-12-07",
+    "hourly": [
+     0,
+     0,
+     0,
+     0,
+     0,
      0,
      0,
      0,
@@ -890,45 +890,13 @@
  "seiten": {
   "hits": [
    {
-    "count": 1396,
+    "count": 1403,
     "path_id": 115022242,
     "path": "/",
     "event": false,
     "title": "Kulturtöpfe",
     "max": 30,
     "stats": [
-     {
-      "day": "2026-11-08",
-      "hourly": [
-       0,
-       2,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       1,
-       0,
-       0,
-       1,
-       0,
-       0,
-       0,
-       0,
-       0
-      ],
-      "daily": 4,
-      "weekly": 242,
-      "monthly": 1110
-     },
      {
       "day": "2026-11-09",
       "hourly": [
@@ -957,7 +925,9 @@
        0,
        0
       ],
-      "daily": 24
+      "daily": 24,
+      "weekly": 255,
+      "monthly": 1106
      },
      {
       "day": "2026-11-10",
@@ -1137,8 +1107,7 @@
        0,
        0
       ],
-      "daily": 17,
-      "weekly": 422
+      "daily": 17
      },
      {
       "day": "2026-11-16",
@@ -1168,7 +1137,8 @@
        0,
        0
       ],
-      "daily": 51
+      "daily": 51,
+      "weekly": 418
      },
      {
       "day": "2026-11-17",
@@ -1348,8 +1318,7 @@
        0,
        0
       ],
-      "daily": 13,
-      "weekly": 323
+      "daily": 13
      },
      {
       "day": "2026-11-23",
@@ -1379,7 +1348,8 @@
        6,
        1
       ],
-      "daily": 82
+      "daily": 82,
+      "weekly": 327
      },
      {
       "day": "2026-11-24",
@@ -1559,8 +1529,7 @@
        1,
        0
       ],
-      "daily": 17,
-      "weekly": 409
+      "daily": 17
      },
      {
       "day": "2026-11-30",
@@ -1590,7 +1559,8 @@
        1,
        4
       ],
-      "daily": 106
+      "daily": 106,
+      "weekly": 403
      },
      {
       "day": "2026-12-01",
@@ -1621,7 +1591,7 @@
        0
       ],
       "daily": 115,
-      "monthly": 286
+      "monthly": 297
      },
      {
       "day": "2026-12-02",
@@ -1751,6 +1721,36 @@
        0,
        0,
        0,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       1,
+       2,
+       0,
+       1,
+       0,
+       1,
+       1,
+       1,
+       1
+      ],
+      "daily": 11
+     },
+     {
+      "day": "2026-12-07",
+      "hourly": [
+       0,
+       0,
+       0,
+       0,
+       0,
        0,
        0,
        0,
@@ -1784,38 +1784,6 @@
     "max": 2,
     "stats": [
      {
-      "day": "2026-11-08",
-      "hourly": [
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0
-      ],
-      "daily": 0,
-      "weekly": 11,
-      "monthly": 30
-     },
-     {
       "day": "2026-11-09",
       "hourly": [
        0,
@@ -1843,7 +1811,9 @@
        0,
        0
       ],
-      "daily": 2
+      "daily": 2,
+      "weekly": 11,
+      "monthly": 30
      },
      {
       "day": "2026-11-10",
@@ -2023,8 +1993,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 9
+      "daily": 0
      },
      {
       "day": "2026-11-16",
@@ -2054,7 +2023,8 @@
        0,
        0
       ],
-      "daily": 3
+      "daily": 3,
+      "weekly": 9
      },
      {
       "day": "2026-11-17",
@@ -2234,8 +2204,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 10
+      "daily": 0
      },
      {
       "day": "2026-11-23",
@@ -2265,7 +2234,8 @@
        0,
        0
       ],
-      "daily": 3
+      "daily": 3,
+      "weekly": 10
      },
      {
       "day": "2026-11-24",
@@ -2445,8 +2415,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 1
+      "daily": 0
      },
      {
       "day": "2026-11-30",
@@ -2476,7 +2445,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 1
      },
      {
       "day": "2026-12-01",
@@ -2658,19 +2628,9 @@
        0
       ],
       "daily": 0
-     }
-    ]
-   },
-   {
-    "count": 17,
-    "path_id": 115056953,
-    "path": "/quellen.html",
-    "event": false,
-    "title": "So entstehen die Daten · Kulturtöpfe",
-    "max": 3,
-    "stats": [
+     },
      {
-      "day": "2026-11-08",
+      "day": "2026-12-07",
       "hourly": [
        0,
        0,
@@ -2697,10 +2657,18 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 7,
-      "monthly": 16
-     },
+      "daily": 0
+     }
+    ]
+   },
+   {
+    "count": 18,
+    "path_id": 115056953,
+    "path": "/quellen.html",
+    "event": false,
+    "title": "So entstehen die Daten · Kulturtöpfe",
+    "max": 3,
+    "stats": [
      {
       "day": "2026-11-09",
       "hourly": [
@@ -2729,7 +2697,9 @@
        0,
        0
       ],
-      "daily": 1
+      "daily": 1,
+      "weekly": 7,
+      "monthly": 16
      },
      {
       "day": "2026-11-10",
@@ -2909,8 +2879,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 7
+      "daily": 0
      },
      {
       "day": "2026-11-16",
@@ -2940,7 +2909,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 7
      },
      {
       "day": "2026-11-17",
@@ -3120,8 +3090,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 2
+      "daily": 0
      },
      {
       "day": "2026-11-23",
@@ -3151,7 +3120,8 @@
        0,
        0
       ],
-      "daily": 1
+      "daily": 1,
+      "weekly": 2
      },
      {
       "day": "2026-11-24",
@@ -3331,8 +3301,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 1
+      "daily": 0
      },
      {
       "day": "2026-11-30",
@@ -3362,7 +3331,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 2
      },
      {
       "day": "2026-12-01",
@@ -3393,7 +3363,7 @@
        0
       ],
       "daily": 0,
-      "monthly": 1
+      "monthly": 2
      },
      {
       "day": "2026-12-02",
@@ -3517,6 +3487,36 @@
      },
      {
       "day": "2026-12-06",
+      "hourly": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "daily": 1
+     },
+     {
+      "day": "2026-12-07",
       "hourly": [
        0,
        0,
@@ -3556,7 +3556,7 @@
     "max": 1,
     "stats": [
      {
-      "day": "2026-11-08",
+      "day": "2026-11-09",
       "hourly": [
        0,
        0,
@@ -3586,36 +3586,6 @@
       "daily": 0,
       "weekly": 3,
       "monthly": 12
-     },
-     {
-      "day": "2026-11-09",
-      "hourly": [
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0
-      ],
-      "daily": 0
      },
      {
       "day": "2026-11-10",
@@ -3795,8 +3765,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 1
+      "daily": 0
      },
      {
       "day": "2026-11-16",
@@ -3826,7 +3795,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 2
      },
      {
       "day": "2026-11-17",
@@ -4006,8 +3976,7 @@
        0,
        0
       ],
-      "daily": 1,
-      "weekly": 6
+      "daily": 1
      },
      {
       "day": "2026-11-23",
@@ -4037,7 +4006,8 @@
        1,
        0
       ],
-      "daily": 1
+      "daily": 1,
+      "weekly": 5
      },
      {
       "day": "2026-11-24",
@@ -4217,8 +4187,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 5
+      "daily": 0
      },
      {
       "day": "2026-11-30",
@@ -4248,7 +4217,8 @@
        0,
        0
       ],
-      "daily": 2
+      "daily": 2,
+      "weekly": 5
      },
      {
       "day": "2026-12-01",
@@ -4403,6 +4373,36 @@
      },
      {
       "day": "2026-12-06",
+      "hourly": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "daily": 0
+     },
+     {
+      "day": "2026-12-07",
       "hourly": [
        0,
        0,
@@ -4442,7 +4442,7 @@
     "max": 2,
     "stats": [
      {
-      "day": "2026-11-08",
+      "day": "2026-11-09",
       "hourly": [
        0,
        0,
@@ -4472,36 +4472,6 @@
       "daily": 0,
       "weekly": 3,
       "monthly": 10
-     },
-     {
-      "day": "2026-11-09",
-      "hourly": [
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0
-      ],
-      "daily": 0
      },
      {
       "day": "2026-11-10",
@@ -4681,8 +4651,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 3
+      "daily": 0
      },
      {
       "day": "2026-11-16",
@@ -4712,7 +4681,8 @@
        0,
        0
       ],
-      "daily": 1
+      "daily": 1,
+      "weekly": 3
      },
      {
       "day": "2026-11-17",
@@ -4892,8 +4862,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 4
+      "daily": 0
      },
      {
       "day": "2026-11-23",
@@ -4923,7 +4892,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 4
      },
      {
       "day": "2026-11-24",
@@ -5103,8 +5073,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 2
+      "daily": 0
      },
      {
       "day": "2026-11-30",
@@ -5134,7 +5103,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 2
      },
      {
       "day": "2026-12-01",
@@ -5289,6 +5259,36 @@
      },
      {
       "day": "2026-12-06",
+      "hourly": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "daily": 0
+     },
+     {
+      "day": "2026-12-07",
       "hourly": [
        0,
        0,
@@ -5328,7 +5328,7 @@
     "max": 1,
     "stats": [
      {
-      "day": "2026-11-08",
+      "day": "2026-11-09",
       "hourly": [
        0,
        0,
@@ -5358,36 +5358,6 @@
       "daily": 0,
       "weekly": 2,
       "monthly": 6
-     },
-     {
-      "day": "2026-11-09",
-      "hourly": [
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0
-      ],
-      "daily": 0
      },
      {
       "day": "2026-11-10",
@@ -5567,8 +5537,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 4
+      "daily": 0
      },
      {
       "day": "2026-11-16",
@@ -5598,7 +5567,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 4
      },
      {
       "day": "2026-11-17",
@@ -5988,8 +5958,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 3
+      "daily": 0
      },
      {
       "day": "2026-11-30",
@@ -6019,7 +5988,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 3
      },
      {
       "day": "2026-12-01",
@@ -6201,19 +6171,9 @@
        0
       ],
       "daily": 0
-     }
-    ]
-   },
-   {
-    "count": 8,
-    "path_id": 115843841,
-    "path": "/land/baden-wuerttemberg.html",
-    "event": false,
-    "title": "Kulturförderung in Baden-Württemberg: Förderprogramme für Kulturprojekte | Kulturtöpfe",
-    "max": 1,
-    "stats": [
+     },
      {
-      "day": "2026-11-08",
+      "day": "2026-12-07",
       "hourly": [
        0,
        0,
@@ -6240,9 +6200,18 @@
        0,
        0
       ],
-      "daily": 0,
-      "monthly": 8
-     },
+      "daily": 0
+     }
+    ]
+   },
+   {
+    "count": 8,
+    "path_id": 115843841,
+    "path": "/land/baden-wuerttemberg.html",
+    "event": false,
+    "title": "Kulturförderung in Baden-Württemberg: Förderprogramme für Kulturprojekte | Kulturtöpfe",
+    "max": 1,
+    "stats": [
      {
       "day": "2026-11-09",
       "hourly": [
@@ -6271,7 +6240,9 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 1,
+      "monthly": 8
      },
      {
       "day": "2026-11-10",
@@ -6451,8 +6422,7 @@
        0,
        0
       ],
-      "daily": 1,
-      "weekly": 6
+      "daily": 1
      },
      {
       "day": "2026-11-16",
@@ -6482,7 +6452,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 5
      },
      {
       "day": "2026-11-17",
@@ -6692,7 +6663,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 1
      },
      {
       "day": "2026-11-24",
@@ -6872,8 +6844,7 @@
        0,
        0
       ],
-      "daily": 1,
-      "weekly": 2
+      "daily": 1
      },
      {
       "day": "2026-11-30",
@@ -6903,7 +6874,8 @@
        0,
        0
       ],
-      "daily": 1
+      "daily": 1,
+      "weekly": 1
      },
      {
       "day": "2026-12-01",
@@ -7057,6 +7029,36 @@
      },
      {
       "day": "2026-12-06",
+      "hourly": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "daily": 0
+     },
+     {
+      "day": "2026-12-07",
       "hourly": [
        0,
        0,
@@ -7096,38 +7098,6 @@
     "max": 1,
     "stats": [
      {
-      "day": "2026-11-08",
-      "hourly": [
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0
-      ],
-      "daily": 0,
-      "weekly": 1,
-      "monthly": 7
-     },
-     {
       "day": "2026-11-09",
       "hourly": [
        0,
@@ -7155,7 +7125,9 @@
        0,
        0
       ],
-      "daily": 1
+      "daily": 1,
+      "weekly": 1,
+      "monthly": 7
      },
      {
       "day": "2026-11-10",
@@ -7545,8 +7517,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 6
+      "daily": 0
      },
      {
       "day": "2026-11-23",
@@ -7576,7 +7547,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 6
      },
      {
       "day": "2026-11-24",
@@ -7940,6 +7912,36 @@
      },
      {
       "day": "2026-12-06",
+      "hourly": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "daily": 0
+     },
+     {
+      "day": "2026-12-07",
       "hourly": [
        0,
        0,
@@ -7979,38 +7981,6 @@
     "max": 1,
     "stats": [
      {
-      "day": "2026-11-08",
-      "hourly": [
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0
-      ],
-      "daily": 0,
-      "weekly": 1,
-      "monthly": 7
-     },
-     {
       "day": "2026-11-09",
       "hourly": [
        0,
@@ -8038,7 +8008,9 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 2,
+      "monthly": 7
      },
      {
       "day": "2026-11-10",
@@ -8218,8 +8190,7 @@
        0,
        0
       ],
-      "daily": 1,
-      "weekly": 6
+      "daily": 1
      },
      {
       "day": "2026-11-16",
@@ -8249,7 +8220,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 5
      },
      {
       "day": "2026-11-17",
@@ -8850,19 +8822,9 @@
        0
       ],
       "daily": 0
-     }
-    ]
-   },
-   {
-    "count": 6,
-    "path_id": 122462006,
-    "path": "/land/brandenburg.html",
-    "event": false,
-    "title": "Kulturförderung in Brandenburg: Förderprogramme für Kulturprojekte | Kulturtöpfe",
-    "max": 2,
-    "stats": [
+     },
      {
-      "day": "2026-11-08",
+      "day": "2026-12-07",
       "hourly": [
        0,
        0,
@@ -8889,9 +8851,18 @@
        0,
        0
       ],
-      "daily": 0,
-      "monthly": 4
-     },
+      "daily": 0
+     }
+    ]
+   },
+   {
+    "count": 6,
+    "path_id": 122462006,
+    "path": "/land/brandenburg.html",
+    "event": false,
+    "title": "Kulturförderung in Brandenburg: Förderprogramme für Kulturprojekte | Kulturtöpfe",
+    "max": 2,
+    "stats": [
      {
       "day": "2026-11-09",
       "hourly": [
@@ -8920,7 +8891,9 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 1,
+      "monthly": 4
      },
      {
       "day": "2026-11-10",
@@ -9100,8 +9073,7 @@
        0,
        0
       ],
-      "daily": 1,
-      "weekly": 2
+      "daily": 1
      },
      {
       "day": "2026-11-16",
@@ -9131,7 +9103,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 1
      },
      {
       "day": "2026-11-17",
@@ -9311,8 +9284,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 2
+      "daily": 0
      },
      {
       "day": "2026-11-23",
@@ -9342,7 +9314,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 2
      },
      {
       "day": "2026-11-24",
@@ -9522,8 +9495,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 2
+      "daily": 0
      },
      {
       "day": "2026-11-30",
@@ -9553,7 +9525,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 2
      },
      {
       "day": "2026-12-01",
@@ -9735,6 +9708,36 @@
        0
       ],
       "daily": 0
+     },
+     {
+      "day": "2026-12-07",
+      "hourly": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "daily": 0
      }
     ]
    },
@@ -9747,7 +9750,7 @@
     "max": 1,
     "stats": [
      {
-      "day": "2026-11-08",
+      "day": "2026-11-09",
       "hourly": [
        0,
        0,
@@ -9777,36 +9780,6 @@
       "daily": 0,
       "weekly": 1,
       "monthly": 5
-     },
-     {
-      "day": "2026-11-09",
-      "hourly": [
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0
-      ],
-      "daily": 0
      },
      {
       "day": "2026-11-10",
@@ -9986,8 +9959,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 2
+      "daily": 0
      },
      {
       "day": "2026-11-16",
@@ -10017,7 +9989,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 2
      },
      {
       "day": "2026-11-17",
@@ -10197,8 +10170,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 1
+      "daily": 0
      },
      {
       "day": "2026-11-23",
@@ -10228,7 +10200,8 @@
        0,
        0
       ],
-      "daily": 1
+      "daily": 1,
+      "weekly": 1
      },
      {
       "day": "2026-11-24",
@@ -10408,8 +10381,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 2
+      "daily": 0
      },
      {
       "day": "2026-11-30",
@@ -10439,7 +10411,8 @@
        0,
        0
       ],
-      "daily": 1
+      "daily": 1,
+      "weekly": 2
      },
      {
       "day": "2026-12-01",
@@ -10594,6 +10567,36 @@
      },
      {
       "day": "2026-12-06",
+      "hourly": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "daily": 0
+     },
+     {
+      "day": "2026-12-07",
       "hourly": [
        0,
        0,
@@ -10633,7 +10636,7 @@
     "max": 1,
     "stats": [
      {
-      "day": "2026-11-08",
+      "day": "2026-11-09",
       "hourly": [
        0,
        0,
@@ -10662,36 +10665,6 @@
       ],
       "daily": 0,
       "monthly": 5
-     },
-     {
-      "day": "2026-11-09",
-      "hourly": [
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0
-      ],
-      "daily": 0
      },
      {
       "day": "2026-11-10",
@@ -10871,8 +10844,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 3
+      "daily": 0
      },
      {
       "day": "2026-11-16",
@@ -10902,7 +10874,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 3
      },
      {
       "day": "2026-11-17",
@@ -11082,8 +11055,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 2
+      "daily": 0
      },
      {
       "day": "2026-11-23",
@@ -11113,7 +11085,8 @@
        0,
        0
       ],
-      "daily": 1
+      "daily": 1,
+      "weekly": 2
      },
      {
       "day": "2026-11-24",
@@ -11293,8 +11266,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 1
+      "daily": 0
      },
      {
       "day": "2026-11-30",
@@ -11324,7 +11296,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 1
      },
      {
       "day": "2026-12-01",
@@ -11479,6 +11452,36 @@
      },
      {
       "day": "2026-12-06",
+      "hourly": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "daily": 0
+     },
+     {
+      "day": "2026-12-07",
       "hourly": [
        0,
        0,
@@ -11518,7 +11521,7 @@
     "max": 1,
     "stats": [
      {
-      "day": "2026-11-08",
+      "day": "2026-11-09",
       "hourly": [
        0,
        0,
@@ -11547,36 +11550,6 @@
       ],
       "daily": 0,
       "monthly": 4
-     },
-     {
-      "day": "2026-11-09",
-      "hourly": [
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0
-      ],
-      "daily": 0
      },
      {
       "day": "2026-11-10",
@@ -11786,7 +11759,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 3
      },
      {
       "day": "2026-11-17",
@@ -11966,8 +11940,7 @@
        0,
        0
       ],
-      "daily": 3,
-      "weekly": 4
+      "daily": 3
      },
      {
       "day": "2026-11-23",
@@ -11997,7 +11970,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 1
      },
      {
       "day": "2026-11-24",
@@ -12177,8 +12151,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 1
+      "daily": 0
      },
      {
       "day": "2026-11-30",
@@ -12208,7 +12181,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 1
      },
      {
       "day": "2026-12-01",
@@ -12390,19 +12364,9 @@
        0
       ],
       "daily": 0
-     }
-    ]
-   },
-   {
-    "count": 5,
-    "path_id": 116466348,
-    "path": "/programm/ostdeutsche-sparkassenstiftung-projektfoerderung.html",
-    "event": false,
-    "title": "Projektförderung Kunst und Kultur – Ostdeutsche Sparkassenstiftung | Kulturtöpfe",
-    "max": 1,
-    "stats": [
+     },
      {
-      "day": "2026-11-08",
+      "day": "2026-12-07",
       "hourly": [
        0,
        0,
@@ -12429,9 +12393,18 @@
        0,
        0
       ],
-      "daily": 0,
-      "monthly": 3
-     },
+      "daily": 0
+     }
+    ]
+   },
+   {
+    "count": 5,
+    "path_id": 116466348,
+    "path": "/programm/ostdeutsche-sparkassenstiftung-projektfoerderung.html",
+    "event": false,
+    "title": "Projektförderung Kunst und Kultur – Ostdeutsche Sparkassenstiftung | Kulturtöpfe",
+    "max": 1,
+    "stats": [
      {
       "day": "2026-11-09",
       "hourly": [
@@ -12460,7 +12433,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "monthly": 3
      },
      {
       "day": "2026-11-10",
@@ -12640,8 +12614,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 2
+      "daily": 0
      },
      {
       "day": "2026-11-16",
@@ -12671,7 +12644,8 @@
        0,
        0
       ],
-      "daily": 1
+      "daily": 1,
+      "weekly": 2
      },
      {
       "day": "2026-11-17",
@@ -12851,8 +12825,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 1
+      "daily": 0
      },
      {
       "day": "2026-11-23",
@@ -12882,7 +12855,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 1
      },
      {
       "day": "2026-11-24",
@@ -13062,8 +13036,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 2
+      "daily": 0
      },
      {
       "day": "2026-11-30",
@@ -13093,7 +13066,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 2
      },
      {
       "day": "2026-12-01",
@@ -13275,19 +13249,9 @@
        0
       ],
       "daily": 0
-     }
-    ]
-   },
-   {
-    "count": 5,
-    "path_id": 116130140,
-    "path": "/programm/zeit-stiftung-bucerius-kunst-und-kultur.html",
-    "event": false,
-    "title": "Projektförderung Kunst und Kultur – ZEIT STIFTUNG BUCERIUS | Kulturtöpfe",
-    "max": 1,
-    "stats": [
+     },
      {
-      "day": "2026-11-08",
+      "day": "2026-12-07",
       "hourly": [
        0,
        0,
@@ -13314,9 +13278,18 @@
        0,
        0
       ],
-      "daily": 0,
-      "monthly": 4
-     },
+      "daily": 0
+     }
+    ]
+   },
+   {
+    "count": 5,
+    "path_id": 116130140,
+    "path": "/programm/zeit-stiftung-bucerius-kunst-und-kultur.html",
+    "event": false,
+    "title": "Projektförderung Kunst und Kultur – ZEIT STIFTUNG BUCERIUS | Kulturtöpfe",
+    "max": 1,
+    "stats": [
      {
       "day": "2026-11-09",
       "hourly": [
@@ -13345,7 +13318,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "monthly": 4
      },
      {
       "day": "2026-11-10",
@@ -13735,8 +13709,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 3
+      "daily": 0
      },
      {
       "day": "2026-11-23",
@@ -13766,7 +13739,8 @@
        0,
        0
       ],
-      "daily": 1
+      "daily": 1,
+      "weekly": 3
      },
      {
       "day": "2026-11-24",
@@ -13946,8 +13920,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 2
+      "daily": 0
      },
      {
       "day": "2026-11-30",
@@ -13977,7 +13950,8 @@
        0,
        0
       ],
-      "daily": 1
+      "daily": 1,
+      "weekly": 2
      },
      {
       "day": "2026-12-01",
@@ -14159,19 +14133,9 @@
        0
       ],
       "daily": 0
-     }
-    ]
-   },
-   {
-    "count": 4,
-    "path_id": 128107783,
-    "path": "/programm/nw-arbeitsstipendien-autorinnen.html",
-    "event": false,
-    "title": "Arbeitsstipendien für Autorinnen und Autoren (NRW) | Kulturtöpfe",
-    "max": 3,
-    "stats": [
+     },
      {
-      "day": "2026-11-08",
+      "day": "2026-12-07",
       "hourly": [
        0,
        0,
@@ -14198,9 +14162,18 @@
        0,
        0
       ],
-      "daily": 0,
-      "monthly": 4
-     },
+      "daily": 0
+     }
+    ]
+   },
+   {
+    "count": 4,
+    "path_id": 128107783,
+    "path": "/programm/nw-arbeitsstipendien-autorinnen.html",
+    "event": false,
+    "title": "Arbeitsstipendien für Autorinnen und Autoren (NRW) | Kulturtöpfe",
+    "max": 3,
+    "stats": [
      {
       "day": "2026-11-09",
       "hourly": [
@@ -14229,7 +14202,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "monthly": 4
      },
      {
       "day": "2026-11-10",
@@ -14619,8 +14593,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 4
+      "daily": 0
      },
      {
       "day": "2026-11-23",
@@ -14650,7 +14623,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 4
      },
      {
       "day": "2026-11-24",
@@ -15041,19 +15015,9 @@
        0
       ],
       "daily": 0
-     }
-    ]
-   },
-   {
-    "count": 4,
-    "path_id": 123431579,
-    "path": "/programm/lbbw-stiftung-projektfoerderung.html",
-    "event": false,
-    "title": "Projektförderung Kunst, Natur und Bildung | Kulturtöpfe",
-    "max": 1,
-    "stats": [
+     },
      {
-      "day": "2026-11-08",
+      "day": "2026-12-07",
       "hourly": [
        0,
        0,
@@ -15080,9 +15044,18 @@
        0,
        0
       ],
-      "daily": 0,
-      "monthly": 4
-     },
+      "daily": 0
+     }
+    ]
+   },
+   {
+    "count": 4,
+    "path_id": 123431579,
+    "path": "/programm/lbbw-stiftung-projektfoerderung.html",
+    "event": false,
+    "title": "Projektförderung Kunst, Natur und Bildung | Kulturtöpfe",
+    "max": 1,
+    "stats": [
      {
       "day": "2026-11-09",
       "hourly": [
@@ -15111,7 +15084,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "monthly": 4
      },
      {
       "day": "2026-11-10",
@@ -15291,8 +15265,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 3
+      "daily": 0
      },
      {
       "day": "2026-11-16",
@@ -15322,7 +15295,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 3
      },
      {
       "day": "2026-11-17",
@@ -15532,7 +15506,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 1
      },
      {
       "day": "2026-11-24",
@@ -15712,8 +15687,7 @@
        0,
        0
       ],
-      "daily": 1,
-      "weekly": 1
+      "daily": 1
      },
      {
       "day": "2026-11-30",
@@ -15924,19 +15898,9 @@
        0
       ],
       "daily": 0
-     }
-    ]
-   },
-   {
-    "count": 4,
-    "path_id": 123043719,
-    "path": "/programm/rp-grenzueberschreitende-kulturprojekte.html",
-    "event": false,
-    "title": "Grenzüberschreitende und internationale Kulturprojekte | Kulturtöpfe",
-    "max": 1,
-    "stats": [
+     },
      {
-      "day": "2026-11-08",
+      "day": "2026-12-07",
       "hourly": [
        0,
        0,
@@ -15963,9 +15927,18 @@
        0,
        0
       ],
-      "daily": 0,
-      "monthly": 4
-     },
+      "daily": 0
+     }
+    ]
+   },
+   {
+    "count": 4,
+    "path_id": 123043719,
+    "path": "/programm/rp-grenzueberschreitende-kulturprojekte.html",
+    "event": false,
+    "title": "Grenzüberschreitende und internationale Kulturprojekte | Kulturtöpfe",
+    "max": 1,
+    "stats": [
      {
       "day": "2026-11-09",
       "hourly": [
@@ -15994,7 +15967,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "monthly": 4
      },
      {
       "day": "2026-11-10",
@@ -16174,8 +16148,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 4
+      "daily": 0
      },
      {
       "day": "2026-11-16",
@@ -16205,7 +16178,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 4
      },
      {
       "day": "2026-11-17",
@@ -16806,19 +16780,9 @@
        0
       ],
       "daily": 0
-     }
-    ]
-   },
-   {
-    "count": 4,
-    "path_id": 117985584,
-    "path": "/programm/kulturstiftung-bund-allgemeine-projektfoerderung.html",
-    "event": false,
-    "title": "Allgemeine Projektförderung – Kulturstiftung des Bundes | Kulturtöpfe",
-    "max": 2,
-    "stats": [
+     },
      {
-      "day": "2026-11-08",
+      "day": "2026-12-07",
       "hourly": [
        0,
        0,
@@ -16845,9 +16809,18 @@
        0,
        0
       ],
-      "daily": 0,
-      "monthly": 3
-     },
+      "daily": 0
+     }
+    ]
+   },
+   {
+    "count": 4,
+    "path_id": 117985584,
+    "path": "/programm/kulturstiftung-bund-allgemeine-projektfoerderung.html",
+    "event": false,
+    "title": "Allgemeine Projektförderung – Kulturstiftung des Bundes | Kulturtöpfe",
+    "max": 2,
+    "stats": [
      {
       "day": "2026-11-09",
       "hourly": [
@@ -16876,7 +16849,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "monthly": 3
      },
      {
       "day": "2026-11-10",
@@ -17476,8 +17450,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 4
+      "daily": 0
      },
      {
       "day": "2026-11-30",
@@ -17507,7 +17480,8 @@
        0,
        2
       ],
-      "daily": 3
+      "daily": 3,
+      "weekly": 4
      },
      {
       "day": "2026-12-01",
@@ -17662,6 +17636,36 @@
      },
      {
       "day": "2026-12-06",
+      "hourly": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "daily": 0
+     },
+     {
+      "day": "2026-12-07",
       "hourly": [
        0,
        0,
@@ -17701,37 +17705,6 @@
     "max": 1,
     "stats": [
      {
-      "day": "2026-11-08",
-      "hourly": [
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0
-      ],
-      "daily": 0,
-      "monthly": 3
-     },
-     {
       "day": "2026-11-09",
       "hourly": [
        0,
@@ -17759,7 +17732,9 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 1,
+      "monthly": 3
      },
      {
       "day": "2026-11-10",
@@ -17939,8 +17914,7 @@
        0,
        0
       ],
-      "daily": 1,
-      "weekly": 1
+      "daily": 1
      },
      {
       "day": "2026-11-16",
@@ -17970,7 +17944,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 1
      },
      {
       "day": "2026-11-17",
@@ -18150,8 +18125,7 @@
        0,
        0
       ],
-      "daily": 1,
-      "weekly": 2
+      "daily": 1
      },
      {
       "day": "2026-11-23",
@@ -18181,7 +18155,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 1
      },
      {
       "day": "2026-11-24",
@@ -18361,8 +18336,7 @@
        0,
        0
       ],
-      "daily": 0,
-      "weekly": 1
+      "daily": 0
      },
      {
       "day": "2026-11-30",
@@ -18392,7 +18366,8 @@
        0,
        0
       ],
-      "daily": 0
+      "daily": 0,
+      "weekly": 1
      },
      {
       "day": "2026-12-01",
@@ -18574,30 +18549,60 @@
        0
       ],
       "daily": 0
+     },
+     {
+      "day": "2026-12-07",
+      "hourly": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "daily": 0
      }
     ]
    }
   ],
-  "total": 1555,
+  "total": 1563,
   "more": true
  },
  "herkunft": {
   "stats": [
    {
     "name": "",
-    "count": 1131,
+    "count": 1137,
     "ref_scheme": "o"
    },
    {
     "id": "Google",
     "name": "Google",
-    "count": 139,
+    "count": 141,
     "ref_scheme": "g"
    },
    {
     "id": "kulturtoepfe.de",
     "name": "kulturtoepfe.de",
-    "count": 114,
+    "count": 116,
     "ref_scheme": "h"
    },
    {
@@ -18609,13 +18614,13 @@
    {
     "id": "xn--kulturtpfe-kcb.de",
     "name": "xn--kulturtpfe-kcb.de",
-    "count": 37,
+    "count": 36,
     "ref_scheme": "h"
    },
    {
     "id": "Email",
     "name": "Email",
-    "count": 24,
+    "count": 25,
     "ref_scheme": "g"
    },
    {
