@@ -75,3 +75,8 @@ dl.fakten dd { margin: 0; }
 .merken[aria-pressed="true"] { background: var(--accent-soft); }
 .merken[aria-pressed="true"]::before { content: "✓ "; }
 .zur-merkliste { font-size: .92rem; }
+/* Logo im Kopf der Unterseiten (12.12.2026), je nach Darstellung hell oder dunkel */
+.meta { align-items: center; }
+.meta a.logo { display: block; width: 218.8px; height: 40px; margin-left: -4.2px; background: url("logo-hell.svg") left center / contain no-repeat; }
+:root[data-theme="dark"] .meta a.logo { background-image: url("logo-dunkel.svg"); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .meta a.logo { background-image: url("logo-dunkel.svg"); } }
