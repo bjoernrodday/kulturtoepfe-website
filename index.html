@@ -24,6 +24,7 @@
 </head>
 <body>
 <style>
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* Layout: links ein Antragsbogen (sticky am Desktop), rechts die Trefferliste; am Handy untereinander. Fristen als Eingangsstempel. */
 :root {
   --paper: #f4f2ee;
@@ -280,34 +281,138 @@ body.merk-offen { overflow: hidden; }
 
 @media (prefers-reduced-motion: no-preference) { article.prog { animation: auf 0.25s ease-out both; } }
 @keyframes auf { from { transform: translateY(4px); } to { transform: none; } }
+
+/* Entwurf A „Kulturbühne“ (ChatGPT, 12.12.2026): dunkle Bühne oben, helle Arbeitsfläche darunter.
+   Die Bühne bleibt in beiden Darstellungen dunkel; alles darunter folgt Hell/Dunkel. */
+.leiste { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; padding-block: 14px; }
+.leiste .rechts { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.leiste .merk-oben { font-family: var(--font-body); text-transform: none; letter-spacing: 0; font-size: 0.9rem; font-weight: 700; color: var(--accent); background: none; border: 1px solid var(--accent); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+.leiste .merk-oben .n { font-family: var(--font-mono); font-weight: 500; margin-left: 4px; }
+
+.buehne {
+  --b-grund: #131c20; --b-text: #f4f2ee; --b-leise: #a9b4b8; --b-kupfer: #dd8f47; --b-feld: #f6f3ee;
+  position: relative; overflow: hidden; isolation: isolate;
+  background: var(--b-grund); color: var(--b-text); border-radius: 26px;
+  padding: clamp(24px, 4vw, 48px) clamp(18px, 4vw, 48px) clamp(22px, 3vw, 36px);
+  display: grid; gap: 22px;
+}
+/* Kupferner Schwung oben rechts */
+.buehne::before { content: ""; position: absolute; z-index: -1; right: -18%; top: -55%; width: 75%; height: 120%;
+  background: radial-gradient(closest-side, rgba(221,143,71,0.55), rgba(221,143,71,0.18) 55%, rgba(221,143,71,0) 100%);
+  transform: rotate(-24deg); border-radius: 50%; }
+/* Das „ö“ als Zeichen: zwei Punkte und ein Kreis */
+.buehne h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.5rem, 6.4vw, 4.8rem); line-height: 0.98; letter-spacing: -0.04em; margin: 0; }
+.buehne h1 .logo { display: block; height: clamp(3.1rem, 7.6vw, 5.6rem); width: auto; max-width: 100%; margin-left: -0.15em; }
+.buehne .lede { margin: 0; max-width: 56ch; font-size: clamp(1rem, 1.5vw, 1.18rem); line-height: 1.5; color: var(--b-leise); }
+.buehne .lede b { color: var(--b-text); font-weight: 600; }
+.fragen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 10px; align-items: stretch; }
+@media (max-width: 960px) { .fragen { grid-template-columns: minmax(0, 1fr); } }
+.feld { display: flex; align-items: center; gap: 12px; background: var(--b-feld); color: #252525; border-radius: 14px; padding: 8px 14px; min-height: 60px; }
+.feld svg { flex: none; width: 24px; height: 24px; stroke: #a6531f; }
+.feld label { display: grid; flex: 1; min-width: 0; font-size: 0.8rem; font-weight: 600; color: #4b4741; }
+.feld select { appearance: none; -webkit-appearance: none; border: 0; background: transparent; padding: 2px 22px 0 0; font: inherit; font-size: 1.02rem; font-weight: 400; color: #252525; width: 100%; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, #252525 50%), linear-gradient(135deg, #252525 50%, transparent 50%);
+  background-position: right 6px top 55%, right 0 top 55%; background-size: 6px 6px; background-repeat: no-repeat; }
+.feld select:focus-visible { outline: none; }
+.feld:focus-within { outline: 2px solid var(--b-kupfer); outline-offset: 2px; }
+.los { font: inherit; font-weight: 700; font-size: 1.05rem; color: #fff; background: #b85a22; border: 0; border-radius: 14px; padding: 14px 24px; cursor: pointer; white-space: nowrap; }
+.los:hover { background: #a6531f; }
+.buehne .unterzeile { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 24px; font-size: 0.9rem; color: var(--b-leise); }
+.buehne .unterzeile a { color: var(--b-kupfer); font-weight: 700; }
+.kennzahlen span { white-space: nowrap; }
+.kennzahlen { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.kennzahlen b { font-family: var(--font-display); font-size: 1.15rem; letter-spacing: 0; color: var(--b-text); margin-right: 6px; text-transform: none; }
+.buehne h2 { font-family: var(--font-display); font-size: clamp(1.25rem, 2.2vw, 1.55rem); margin: 4px 0 0; padding-top: 18px; border-top: 1px solid rgba(244,242,238,0.14); }
+.kacheln { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 1000px) { .kacheln { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .kacheln { grid-template-columns: none; grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-auto-columns: 44%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; margin-right: -8px; } .kachel { scroll-snap-align: start; } }
+.kachel { position: relative; overflow: hidden; display: grid; align-content: space-between; gap: 10px; min-height: 104px; padding: 12px 13px;
+  border: 0; border-radius: 16px; color: #fff; text-align: left; font: inherit; cursor: pointer; transition: transform .15s; }
+.kachel:hover { transform: translateY(-2px); }
+.kachel svg { width: 28px; height: 28px; stroke: #fff; }
+.kachel b { font-family: var(--font-display); font-size: 0.98rem; line-height: 1.2; hyphens: auto; overflow-wrap: anywhere; }
+.kachel span { position: absolute; top: 12px; right: 12px; font-family: var(--font-mono); font-size: 0.76rem; opacity: 0.85; }
+.kachel[aria-pressed="true"] { outline: 3px solid var(--b-text); outline-offset: 2px; }
+
+section.bald { padding-block: 34px 8px; display: grid; gap: 14px; }
+.bald .kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.bald h2 { font-family: var(--font-display); font-size: clamp(1.35rem, 2.6vw, 1.8rem); margin: 0; display: flex; align-items: center; gap: 10px; }
+.bald h2 .n { font-family: var(--font-mono); font-size: 0.85rem; background: var(--accent); color: var(--surface); border-radius: 999px; padding: 2px 10px; }
+.bald .kopf p { margin: 0; color: var(--muted); font-size: 0.92rem; flex: 1; }
+@media (max-width: 640px) { .bald .kopf p { flex-basis: 100%; order: 3; } }
+.bald .kopf button { font: inherit; font-weight: 700; color: var(--accent); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.frist-zeile { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(130px, 0.8fr) minmax(130px, 0.7fr) minmax(0, 1fr); gap: 16px; align-items: center;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; text-decoration: none; color: var(--ink); }
+.frist-zeile:hover { border-color: var(--accent); }
+.frist-zeile .name b { display: block; font-family: var(--font-display); font-size: 1.08rem; line-height: 1.25; }
+.frist-zeile .name small { color: var(--muted); font-size: 0.84rem; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.frist-zeile .klein { display: block; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.frist-zeile .summe { display: block; white-space: nowrap; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.1rem, 2vw, 1.35rem); color: var(--accent); }
+.frist-zeile .summe.ohne { font-family: var(--font-body); font-weight: 400; font-size: 0.95rem; color: var(--ink); }
+.frist-zeile .datum { display: inline-block; font-family: var(--font-mono); font-weight: 500; color: var(--st-eil); background: var(--st-eil-f); border: 1px solid var(--st-eil-r); border-radius: 8px; padding: 2px 8px; }
+.frist-zeile .tage { display: block; font-size: 0.82rem; color: var(--st-eil); margin-top: 2px; }
+.frist-zeile .passt { display: flex; flex-wrap: wrap; gap: 4px; }
+.frist-zeile .passt i { font-style: normal; font-size: 0.78rem; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; color: var(--muted); }
+@media (max-width: 860px) {
+  .frist-zeile { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; }
+  .frist-zeile .name { grid-column: 1 / -1; }
+  .frist-zeile .passt { grid-column: 1 / -1; }
+}
+.recherche-kopf { padding-top: 34px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; border-top: 1px solid var(--line); margin-top: 26px; }
+.recherche-kopf h2 { font-family: var(--font-display); font-size: clamp(1.35rem, 2.6vw, 1.8rem); margin: 0; }
+.recherche-kopf p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.filter-auf { display: none; }
+@media (max-width: 860px) {
+  .filter-auf { display: inline-flex; font: inherit; font-weight: 700; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+  form.bogen:not(.offen) { display: none; }
+}
 </style>
 
 <div class="wrap">
-  <header class="top">
-    <div class="meta">
-      <span>Kulturförderung · Länder, Bund, EU, Stiftungen</span>
-      <span class="rechts">
-        <span id="stand">Stand –</span>
-        <span class="thema" role="group" aria-label="Darstellung">
-          <button type="button" data-thema="auto" aria-pressed="true">Auto</button>
-          <button type="button" data-thema="light" aria-pressed="false">Hell</button>
-          <button type="button" data-thema="dark" aria-pressed="false">Dunkel</button>
-        </span>
+  <div class="leiste">
+    <div class="rechts">
+      <span id="stand">Stand –</span>
+      <button type="button" class="merk-oben" id="merk-oben" hidden>Merkliste<span class="n" id="merk-oben-zahl">0</span></button>
+      <span class="thema" role="group" aria-label="Darstellung">
+        <button type="button" data-thema="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-thema="light" aria-pressed="false">Hell</button>
+        <button type="button" data-thema="dark" aria-pressed="false">Dunkel</button>
       </span>
     </div>
-    <h1 class="wort">Kultur<span>töpfe</span></h1>
-    <div class="unter">
-      <div>
-        <p class="lede">Förderprogramme für Kulturprojekte, von den Ländern und Regionen über Bund und EU bis zu Stiftungen. Beschreib dein Vorhaben, und die Liste zeigt, was dazu passt.</p>
-        <p class="von">Ein Projekt von Björn Rodday · <a href="https://www.instagram.com/bjoern_rodday/" target="_blank" rel="noopener">@bjoern_rodday</a> · Deine Angaben bleiben in deinem Browser.</p>
-      </div>
-      <dl class="zahlen">
-        <div><dt>Programme</dt><dd id="z-programme">–</dd></div>
-        <div><dt>Fristen in 30 Tagen</dt><dd id="z-fristen">–</dd></div>
-        <div><dt>Fördergeber</dt><dd id="z-geber">–</dd></div>
-      </dl>
+  </div>
+
+  <header class="buehne" aria-labelledby="start-titel">
+    <h1 id="start-titel"><svg class="logo" role="img" aria-labelledby="logo-titel" xmlns="http://www.w3.org/2000/svg" viewBox="-40.00 -19.75 2099.18 383.80"><title id="logo-titel">Kulturtöpfe</title><rect x="0.00" y="20.25" width="93.00" height="93.00" rx="27.90" fill="#da7432"/><rect x="105.40" y="20.25" width="93.00" height="93.00" rx="27.90" fill="#f2a954"/><rect x="210.80" y="20.25" width="93.00" height="93.00" rx="27.90" fill="#558991"/><rect x="0.00" y="125.65" width="93.00" height="93.00" rx="27.90" fill="#698f92"/><rect x="105.40" y="125.65" width="93.00" height="93.00" rx="27.90" fill="#f3e6ce"/><rect x="210.80" y="125.65" width="93.00" height="93.00" rx="27.90" fill="#87995f"/><rect x="0.00" y="231.05" width="93.00" height="93.00" rx="27.90" fill="#9d5774"/><rect x="105.40" y="231.05" width="93.00" height="93.00" rx="27.90" fill="#686d95"/><rect x="210.80" y="231.05" width="93.00" height="93.00" rx="27.90" fill="#bf4e68"/><g transform="translate(337.17 0)"><g transform="translate(26.920 280.655) scale(0.31 -0.31)"><g fill="#eae7e2" transform="translate(0.000 0)"><path d="M68.00048828125 0V700H227.99896240234375V445.398681640625L463.00042724609375 700H672.9984130859375L379.5982666015625 384.20001220703125L682.9984741210938 0H483.600341796875L273.79925537109375 270.20111083984375L227.99896240234375 220.600830078125V0Z"/></g><g fill="#eae7e2" transform="translate(661.000 0)"><path d="M227.40045166015625 -12Q167.20050048828125 -12 126.30044555664062 12.29998779296875Q85.400390625 36.5999755859375 64.7003173828125 86.89999389648438Q44.000244140625 137.20001220703125 44.000244140625 215.40008544921875V500H199.998779296875V244Q199.998779296875 204.99932861328125 209.09893798828125 181.19903564453125Q218.1990966796875 157.39874267578125 234.99935913085938 146.29867553710938Q251.79962158203125 135.1986083984375 275.19989013671875 134.39862060546875Q319.80029296875 133.5986328125 343.00054931640625 159.29904174804688Q366.2008056640625 184.99945068359375 366.2008056640625 235.80010986328125V500H522.1993408203125V0H375.000732421875L368.80078125 64.40020751953125Q344.60076904296875 27.80010986328125 308.40069580078125 7.900054931640625Q272.20062255859375 -12 227.40045166015625 -12Z"/></g><g fill="#eae7e2" transform="translate(1203.000 0)"><path d="M51.0003662109375 0V700H206.9989013671875V0Z"/></g><g fill="#eae7e2" transform="translate(1430.000 0)"><path d="M265.599853515625 -12Q177.400146484375 -12 133.6002197265625 30.499908447265625Q89.80029296875 72.99981689453125 89.80029296875 151.9996337890625V369.00115966796875H12.0001220703125V500H89.80029296875V656H245.798828125V500H359.99951171875V369.00115966796875H245.798828125V191.19903564453125Q245.798828125 160.79888916015625 256.79901123046875 146.69876098632812Q267.7991943359375 132.5986328125 291.199462890625 132.5986328125Q299.99951171875 132.5986328125 311.8995056152344 137.29861450195312Q323.79949951171875 141.99859619140625 333.7996826171875 148.99871826171875L387.5992431640625 34.59967041015625Q363.7991943359375 15.39971923828125 330.59942626953125 1.699859619140625Q297.399658203125 -12 265.599853515625 -12Z"/></g><g fill="#eae7e2" transform="translate(1813.000 0)"><path d="M227.40045166015625 -12Q167.20050048828125 -12 126.30044555664062 12.29998779296875Q85.400390625 36.5999755859375 64.7003173828125 86.89999389648438Q44.000244140625 137.20001220703125 44.000244140625 215.40008544921875V500H199.998779296875V244Q199.998779296875 204.99932861328125 209.09893798828125 181.19903564453125Q218.1990966796875 157.39874267578125 234.99935913085938 146.29867553710938Q251.79962158203125 135.1986083984375 275.19989013671875 134.39862060546875Q319.80029296875 133.5986328125 343.00054931640625 159.29904174804688Q366.2008056640625 184.99945068359375 366.2008056640625 235.80010986328125V500H522.1993408203125V0H375.000732421875L368.80078125 64.40020751953125Q344.60076904296875 27.80010986328125 308.40069580078125 7.900054931640625Q272.20062255859375 -12 227.40045166015625 -12Z"/></g><g fill="#eae7e2" transform="translate(2355.000 0)"><path d="M51.0003662109375 0V500H206.9989013671875V407.2000732421875Q238.39886474609375 454.2000732421875 285.9988708496094 478.10003662109375Q333.598876953125 502 383.9989013671875 502V350.20147705078125Q337.59893798828125 350.20147705078125 297.09893798828125 340.3013916015625Q256.59893798828125 330.40130615234375 231.79891967773438 309.5010681152344Q206.9989013671875 288.600830078125 206.9989013671875 256.80035400390625V0Z"/></g><g fill="#f2a954" transform="translate(2757.000 0)"><path d="M265.599853515625 -12Q177.400146484375 -12 133.6002197265625 30.499908447265625Q89.80029296875 72.99981689453125 89.80029296875 151.9996337890625V369.00115966796875H12.0001220703125V500H89.80029296875V656H245.798828125V500H359.99951171875V369.00115966796875H245.798828125V191.19903564453125Q245.798828125 160.79888916015625 256.79901123046875 146.69876098632812Q267.7991943359375 132.5986328125 291.199462890625 132.5986328125Q299.99951171875 132.5986328125 311.8995056152344 137.29861450195312Q323.79949951171875 141.99859619140625 333.7996826171875 148.99871826171875L387.5992431640625 34.59967041015625Q363.7991943359375 15.39971923828125 330.59942626953125 1.699859619140625Q297.399658203125 -12 265.599853515625 -12Z"/></g><g fill="#f2a954" transform="translate(3140.000 0)"><path d="M292.7324889013372 -12Q214.3718497621501 -12 153.96885709236005 21.5Q93.56586442256997 55 59.28308479917561 114.0Q25.00030517578125 173 25.00030517578125 250Q25.00030517578125 327 58.730005911976725 386.0Q92.4597066481722 445 152.84675151458669 478.5Q213.23379638100118 512 290.4856916155134 512Q368.82564171248356 512 429.212686578898 478.5Q489.5997314453125 445 523.3996887207031 386.0Q557.1996459960938 327 557.1996459960938 250Q557.1996459960938 173 523.4610374778326 114.0Q489.7224289595715 55 429.86360739491465 21.5Q370.00478583025784 -12 292.7324889013372 -12ZM292.5999755859375 131.79864501953125Q323.46590235975924 131.79864501953125 346.90114305840166 146.93070254118547Q370.3363837570441 162.0627600628397 383.76877781602207 188.61523835555369Q397.201171875 215.16771664826766 397.201171875 250Q397.201171875 284.8322833517323 383.6909775993315 311.3847616444463Q370.18078332366304 337.9372399371603 346.0349041926811 353.0692974588145Q321.88902506169916 368.20135498046875 290.8443233218652 368.20135498046875Q259.79962158203125 368.20135498046875 235.92089116023138 353.0922259430387Q212.0421607384315 337.9830969056087 198.52047001765325 311.47085161351447Q184.998779296875 284.95860632142023 184.998779296875 250.1791017446945Q184.998779296875 215.39959716796875 198.59893798828125 188.8992919921875Q212.1990966796875 162.39898681640625 236.6689293902853 147.09881591796875Q261.1387621008831 131.79864501953125 292.5999755859375 131.79864501953125Z"/><circle cx="154.6" cy="666" r="84.5"/><circle cx="419" cy="666" r="84.5"/></g><g fill="#f2a954" transform="translate(3691.000 0)"><path d="M56.0003662109375 -200V500H203.198974609375L208.7989501953125 436.1995849609375Q232.9990234375 472.999755859375 269.5991516113281 492.4998779296875Q306.19927978515625 512 354.3994140625 512Q424.39935302734375 512 474.9993591308594 480.4999694824219Q525.599365234375 448.99993896484375 552.9993896484375 390.3999328613281Q580.3994140625 331.7999267578125 580.3994140625 249.9686279296875Q580.3994140625 169.2000732421875 552.9993896484375 110.10006713867188Q525.599365234375 51.00006103515625 474.9993591308594 19.500030517578125Q424.39935302734375 -12 354.3994140625 -12Q306.999267578125 -12 271.59912109375 6.70013427734375Q236.198974609375 25.4002685546875 211.9989013671875 59.80047607421875V-200ZM313.599853515625 131.5986328125Q343.85473077947444 131.5986328125 367.1277132901279 146.8988037109375Q390.40069580078125 162.198974609375 404.2008361816406 188.8326187133789Q418.0009765625 215.4662628173828 418.0009765625 250.03333282470703Q418.0009765625 284.60040283203125 404.8567660056939 311.13813003228637Q391.7125554488877 337.6758572325415 368.34507001456564 352.63861831353637Q344.9775845802436 367.60137939453125 314.599853515625 367.60137939453125Q284.7523037997159 367.60137939453125 261.43390558416195 352.6075235246283Q238.11550736860795 337.61366765472525 225.05720436789773 311.02079120621806Q211.9989013671875 284.4279147577108 211.9989013671875 249.9137559628398Q211.9989013671875 215.39959716796875 225.00877938619476 188.60609155771684Q238.018657405202 161.81258594746492 260.9408234386909 146.70560937998246Q283.8629894721799 131.5986328125 313.599853515625 131.5986328125Z"/></g><g fill="#f2a954" transform="translate(4265.000 0)"><path d="M101.0003662109375 0V377.00103759765625H22.0001220703125V500H101.0003662109375V546.4002075195312Q101.0003662109375 628.2001342773438 144.000244140625 674.8999938964844Q187.0001220703125 721.599853515625 275.599853515625 721.599853515625Q309.1995849609375 721.599853515625 345.1993713378906 710.3999328613281Q381.19915771484375 699.2000122070312 406.99920654296875 684.0000610351562L348.999755859375 573.8009643554688Q336.59954833984375 582.2009887695312 324.699462890625 585.6010131835938Q312.79937744140625 589.0010375976562 302.599365234375 589.0010375976562Q278.9991455078125 589.0010375976562 267.9990234375 572.6009216308594Q256.9989013671875 556.2008056640625 256.9989013671875 517.6006469726562V500H369.99951171875V377.00103759765625H256.9989013671875V0Z"/></g><g fill="#f2a954" transform="translate(4638.000 0)"><path d="M290.5 -12Q213 -12 153.0 21.25Q93 54.5 59.0 113.5Q25 172.5 25 250Q25 327.5 59.25 386.5Q93.5 445.5 153.75 478.75Q214 512 292.5 512Q364 512 421.0 478.0Q478 444 511.5 376.75Q545 309.5 545 210H187Q192 166.5 222.25 141.0Q252.5 115.5 295 115.5Q332 115.5 357.25 132.0Q382.5 148.5 392.5 174L530.5 126.5Q511 79.5 474.5 48.5Q438 17.5 390.75 2.75Q343.5 -12 290.5 -12ZM191 314H382Q378 343.5 363.0 361.0Q348 378.5 328.0 386.25Q308 394 288 394Q268.5 394 247.75 386.5Q227 379 211.25 361.5Q195.5 344 191 314Z"/></g></g></g></svg></h1>
+    <p class="lede">Finde Förderung für dein Kulturprojekt, von EU, Bund, Ländern und Regionen bis zu Stiftungen und Fonds. <b>Kostenlos, ohne Anmeldung</b>, laufend gepflegt.</p>
+    <div class="fragen">
+      <div class="feld"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14c2.8 0 5 2.2 5 5"/></svg>
+        <label for="s-wer">Wer stellt den Antrag?<select id="s-wer"><option value="">Bitte wählen</option></select></label></div>
+      <div class="feld"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <label for="s-land">In welchem Bundesland?<select id="s-land"><option value="">Bitte wählen</option></select></label></div>
+      <div class="feld"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+        <label for="s-sparte">Welche Sparte?<select id="s-sparte"><option value="">Bitte wählen</option></select></label></div>
+      <button type="button" class="los" id="s-los">Programme finden →</button>
     </div>
+    <div class="unterzeile">
+      <p class="kennzahlen">
+        <span><b id="z-programme">–</b>Programme erfasst</span>
+        <span><b id="z-laufend">–</b>mit laufender Ausschreibung</span>
+        <span><b id="z-fristen">–</b>Fristen in 30 Tagen</span>
+        <span><b id="z-geber">–</b>Fördergeber</span>
+      </p>
+      <span>Deine Angaben bleiben in deinem Browser. · <a href="#recherche">Alle Filter</a></span>
+    </div>
+    <h2 id="entdecken">Entdecken nach Sparte</h2>
+    <div class="kacheln" id="kacheln"></div>
   </header>
+
+  <section class="bald" id="bald" aria-labelledby="bald-titel" hidden></section>
+
+  <div class="recherche-kopf" id="recherche">
+    <h2>Alle Programme durchsuchen</h2>
+    <p>Mit allen Filtern, Sortierung und Merkliste. Ein Projekt von Björn Rodday · <a href="https://www.instagram.com/bjoern_rodday/" target="_blank" rel="noopener">@bjoern_rodday</a> · <a href="https://apps.rodday.de/" target="_blank" rel="noopener">Meine Apps</a></p>
+    <button type="button" class="filter-auf" id="filter-auf" aria-expanded="false" aria-controls="bogen">Weitere Filter</button>
+  </div>
 
   <div class="grid">
     <form class="bogen" id="bogen" autocomplete="off">
@@ -317,7 +422,7 @@ body.merk-offen { overflow: hidden; }
       </div>
 
       <fieldset>
-        <legend><span class="nr">1</span> Wo sitzt ihr?</legend>
+        <legend><span class="nr">1</span> In welchem Bundesland?</legend>
         <select id="land" aria-label="Bundesland">
           <option value="">Bundesland wählen</option>
         </select>
@@ -421,7 +526,7 @@ body.merk-offen { overflow: hidden; }
     <p>Kulturtöpfe ist ein unverbindlicher Service. Für Richtigkeit, Vollständigkeit und Aktualität der Angaben wird keine Gewähr übernommen. Maßgeblich sind allein die Ausschreibungen und Richtlinien der Fördergeber, auf die jeder Eintrag verlinkt. Bitte prüfe Fristen, Fördersummen und Antragsberechtigung dort, bevor du einen Antrag schreibst.</p>
     <p>Förderung von Städten, Gemeinden und Landkreisen nimmt Kulturtöpfe bewusst nicht auf. Frag dafür beim Kulturamt vor Ort nach.</p>
     <p class="links"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="quellen.html">So entstehen die Daten</a> · <a href="mailto:apps@rodday.de?subject=Feedback%20zu%20Kulturt%C3%B6pfe">Feedback</a> · <a href="https://www.instagram.com/bjoern_rodday/" target="_blank" rel="noopener">Instagram</a></p>
-    <p>Weitere Projekte von Björn Rodday: <a href="https://kulturzettel-bayreuth.de/" target="_blank" rel="noopener">Kulturzettel</a> – Kulturtermine in Bayreuth</p>
+    <p>Weitere Projekte von Björn Rodday: <a href="https://apps.rodday.de/" target="_blank" rel="noopener">Apps von Björn Rodday</a> (Firmamentum, Morgenwärts) · <a href="https://kulturzettel-bayreuth.de/" target="_blank" rel="noopener">Kulturzettel</a> – Kulturtermine in Bayreuth</p>
   </footer>
 </div>
 <div class="springen"><a href="#ergebnisse" id="springen">Passende Programme ansehen</a><button type="button" id="springen-merk" hidden>Merkliste</button></div>
@@ -625,6 +730,7 @@ function merkZaehler() {
   const n = merk.filter(id => ALLE.some(p => p.id === id)).length;
   $("merk-zahl").textContent = n; $("merk-auf").hidden = !n;
   $("springen-merk").hidden = !n; $("springen-merk").textContent = `Merkliste (${n})`;
+  if ($("merk-oben")) { $("merk-oben").hidden = !n; $("merk-oben-zahl").textContent = n; }
 }
 function summeText(p) {
   if (p.summe_max != null && p.summe_min != null) return `${fmtEuro(p.summe_min)} bis ${fmtEuro(p.summe_max)}`;
@@ -730,7 +836,7 @@ function merkEinrichten() {
 
 function karte(t) {
   const p = t.p;
-  const a = el("article", "prog" + (p.ruht ? " ruht" : ""));
+  const a = el("article", "prog" + (p.ruht ? " ruht" : "")); a.id = `p-${p.id}`;
   const kopf = el("div", "prog-kopf"), titel = el("div", "prog-titel");
   const geber = el("div", "geber");
   geber.append(el("span", "ebene", EBENE_KURZ[p.ebene] || p.ebene), el("span", null, p.foerdergeber));
@@ -790,6 +896,67 @@ function karte(t) {
   return a;
 }
 
+
+const SPARTEN_FARBE = { film_medien:"#1f5f6b", darstellende_kunst:"#7a2e5e", musik:"#8f6418", tanz:"#1e6b55", literatur:"#4a3a7a", bildende_kunst:"#9b2d5e",
+  kulturerbe_museum:"#2d5a8a", kulturelle_bildung:"#3e6b2a", soziokultur:"#a4512a", games:"#5b3f8c", design_architektur:"#486470", spartenuebergreifend:"#6b5a3e" };
+const SPARTEN_ZEICHEN = {"bildende_kunst": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"8.5\" cy=\"10\" r=\"1.2\"/><circle cx=\"12\" cy=\"7.5\" r=\"1.2\"/><circle cx=\"15.5\" cy=\"10\" r=\"1.2\"/><path d=\"M12 21c-1.5 0-2-1.2-1.4-2.3.7-1.3-.2-2.7-1.6-2.7H7\"/>", "darstellende_kunst": "<path d=\"M4 5h8v6a4 4 0 0 1-8 0z\"/><path d=\"M12 9h8v6a4 4 0 0 1-8 0\"/><path d=\"M6.5 9h.01M9.5 9h.01M14.5 13h.01M17.5 13h.01\"/>", "tanz": "<circle cx=\"13\" cy=\"4.5\" r=\"1.8\"/><path d=\"M13 7l-1 6 3 3v5M12 13l-4 3M11 9l-5-1M13 8l5-2\"/>", "musik": "<path d=\"M9 18V5l11-2v13\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\"/><circle cx=\"17.5\" cy=\"16\" r=\"2.5\"/>", "literatur": "<path d=\"M3 5.5C6 4 9 4 12 6c3-2 6-2 9-.5V19c-3-1.5-6-1.5-9 .5-3-2-6-2-9-.5z\"/><path d=\"M12 6v13.5\"/>", "film_medien": "<rect x=\"3\" y=\"7\" width=\"13\" height=\"11\" rx=\"2\"/><path d=\"M16 11l5-3v9l-5-3\"/><path d=\"M3 4h13\"/>", "soziokultur": "<circle cx=\"8\" cy=\"8\" r=\"2.5\"/><circle cx=\"16\" cy=\"8\" r=\"2.5\"/><path d=\"M3 19c0-3 2.2-5 5-5s5 2 5 5M11 19c0-3 2.2-5 5-5s5 2 5 5\"/>", "kulturelle_bildung": "<path d=\"M2 9l10-5 10 5-10 5z\"/><path d=\"M6 11v5c3 2 9 2 12 0v-5\"/><path d=\"M22 9v5\"/>", "kulturerbe_museum": "<path d=\"M3 9l9-5 9 5\"/><path d=\"M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18\"/>", "games": "<rect x=\"2.5\" y=\"7\" width=\"19\" height=\"11\" rx=\"5\"/><path d=\"M7 10.5v4M5 12.5h4\"/><path d=\"M15.5 12h.01M18 14h.01\"/>", "design_architektur": "<path d=\"M12 3l-7 17M12 3l7 17M7 15h10\"/><circle cx=\"12\" cy=\"3\" r=\"1\"/>", "spartenuebergreifend": "<circle cx=\"9\" cy=\"9\" r=\"5\"/><circle cx=\"15\" cy=\"15\" r=\"5\"/>"};
+const svgZeichen = inhalt => { const t = document.createElement("template"); t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inhalt}</svg>`; return t.content.firstChild; };
+function zuDenErgebnissen() { $("ergebnisse").scrollIntoView({ behavior: "smooth", block: "start" }); }
+function setzeSparten(liste) { document.querySelectorAll('input[name="sparten"]').forEach(i => { i.checked = liste.includes(i.value); }); }
+function schnellstartEinrichten() {
+  for (const [k, v] of Object.entries(WER)) $("s-wer").append(new Option(v, k));
+  for (const [k, v] of Object.entries(LAENDER)) $("s-land").append(new Option(v, k));
+  for (const [k, v] of Object.entries(SPARTEN)) $("s-sparte").append(new Option(v, k));
+  $("s-wer").addEventListener("change", () => { document.querySelectorAll('input[name="wer"]').forEach(i => { i.checked = i.value === $("s-wer").value; }); update(); });
+  $("s-land").addEventListener("change", () => { $("land").value = $("s-land").value; regionenFuer($("land").value); $("region").value = ""; update(); });
+  $("s-sparte").addEventListener("change", () => { setzeSparten($("s-sparte").value ? [$("s-sparte").value] : []); update(); });
+  $("s-los").addEventListener("click", () => ($("bald").hidden ? zuDenErgebnissen() : $("bald").scrollIntoView({ behavior: "smooth", block: "start" })));
+  const box = $("kacheln");
+  for (const [k, v] of Object.entries(SPARTEN)) {
+    const b = el("button", "kachel"); b.type = "button"; b.dataset.sparte = k; b.style.background = SPARTEN_FARBE[k] || "#365561";
+    b.append(svgZeichen(SPARTEN_ZEICHEN[k] || ""), el("b", null, v), el("span", null, "–"));
+    b.addEventListener("click", () => { const an = b.getAttribute("aria-pressed") === "true"; setzeSparten(an ? [] : [k]); update(); if (!an) zuDenErgebnissen(); });
+    box.append(b);
+  }
+  $("filter-auf").addEventListener("click", () => { const auf = $("bogen").classList.toggle("offen"); $("filter-auf").setAttribute("aria-expanded", String(auf)); $("filter-auf").textContent = auf ? "Filter ausblenden" : "Weitere Filter"; });
+  $("merk-oben").addEventListener("click", () => $("merk-auf").click());
+}
+// Schnellstart, Kacheln und „Bald fällig“ nach jeder Änderung angleichen.
+function einstiegAngleichen(q, treffer) {
+  $("s-wer").value = q.wer || ""; $("s-land").value = q.land || ""; $("s-sparte").value = q.sparten.length === 1 ? q.sparten[0] : "";
+  const ohneSparte = { ...q, sparten: [] };
+  const zahl = {}; ALLE.map(p => bewerte(p, ohneSparte)).filter(Boolean).forEach(t => t.p.sparten.forEach(x => zahl[x] = (zahl[x] || 0) + 1));
+  document.querySelectorAll(".kachel").forEach(b => {
+    const k = b.dataset.sparte; b.querySelector("span").textContent = String(zahl[k] || 0);
+    b.setAttribute("aria-label", `${SPARTEN[k]}, ${zahl[k] || 0} Programme`);
+    b.setAttribute("aria-pressed", String(q.sparten.length === 1 && q.sparten[0] === k));
+  });
+  const leer = !q.land && !q.wer && !q.sparten.length && !q.arten.length && !q.schwer.length && !q.worte.length;
+  const bald = treffer.filter(t => t.frist && !t.p.ruht && !t.frist.voraussichtlich && (new Date(t.frist.datum) - heute) / 864e5 <= 30)
+    .sort((a, b) => a.frist.datum.localeCompare(b.frist.datum));
+  const box = $("bald"); box.replaceChildren(); box.hidden = !bald.length;
+  if (!bald.length) return;
+  const kopf = el("div", "kopf");
+  const h = el("h2", null, "Bald fällig"); h.id = "bald-titel"; h.append(el("span", "n", String(bald.length)));
+  const alle = el("button", null, "Alle Fristen anzeigen →"); alle.type = "button";
+  alle.addEventListener("click", () => { $("sortierung").value = "frist"; ebeneFilter = "alle"; update(); zuDenErgebnissen(); });
+  kopf.append(h, el("p", null, leer ? "Fristen der nächsten 30 Tage, über alle Programme." : "Fristen der nächsten 30 Tage, passend zu deinen Angaben."), alle);
+  box.append(kopf);
+  bald.slice(0, 4).forEach(t => {
+    const p = t.p, tage = Math.round((new Date(t.frist.datum) - heute) / 864e5);
+    const a = el("a", "frist-zeile"); a.href = `#p-${p.id}`;
+    const name = el("div", "name"); name.append(el("b", null, p.name), el("small", null, `${EBENE_KURZ[p.ebene] || p.ebene} · ${p.foerdergeber}`));
+    const summe = el("div"); summe.append(el("span", "klein", "Fördersumme"));
+    summe.append(p.summe_max != null ? el("span", "summe", `bis ${fmtEuro(p.summe_max)}`) : p.summe_min != null ? el("span", "summe", `ab ${fmtEuro(p.summe_min)}`) : el("span", "summe ohne", ART[p.foerderart] || "nicht veröffentlicht"));
+    const frist = el("div"); frist.append(el("span", "klein", "Frist"), el("span", "datum", fmtDatum(t.frist.datum)),
+      el("span", "tage", (tage === 0 ? "heute" : tage === 1 ? "morgen" : `noch ${tage} Tage`) + (t.frist.hinweis && /^nur /.test(t.frist.hinweis) ? ` · ${t.frist.hinweis}` : "")));
+    const passt = el("div", "passt"); t.grund.slice(0, 3).forEach(g => passt.append(el("i", null, g)));
+    a.append(name, summe, frist, passt);
+    a.addEventListener("click", e => { e.preventDefault(); $("sortierung").value = "frist"; ebeneFilter = "alle"; update(); const z = document.getElementById(`p-${p.id}`); if (z) z.scrollIntoView({ behavior: "smooth", block: "center" }); });
+    box.append(a);
+  });
+}
+
 function update(keepSichtbar) {
   const q = frage();
   if (!keepSichtbar) sichtbar = 30;
@@ -809,6 +976,7 @@ function update(keepSichtbar) {
   const zaehl = { alle: treffer.length };
   treffer.forEach(t => zaehl[t.p.ebene] = (zaehl[t.p.ebene] || 0) + 1);
   zeichneEbenen(zaehl);
+  einstiegAngleichen(q, treffer);
   let liste = ebeneFilter === "alle" ? treffer : treffer.filter(t => t.p.ebene === ebeneFilter);
   const fristKey = t => t.frist ? t.frist.datum : (t.p.frist_rhythmus === "laufend" ? "9998" : "9999");
   const sort = $("sortierung").value;
@@ -875,16 +1043,18 @@ function laden() {
 
 function start(daten) {
   ALLE = daten.programme;
-  $("stand").textContent = `Stand ${fmtDatum(daten.stand)} · ohne Gewähr`;
+  $("stand").textContent = `Stand ${fmtDatum(daten.stand)}`;
   $("z-programme").textContent = ALLE.length;
-  $("z-fristen").textContent = ALLE.filter(p => { const f = naechsteFrist(p); return f && (new Date(f.datum) - heute) / 864e5 <= 30; }).length;
+  $("z-fristen").textContent = ALLE.filter(p => { const f = naechsteFrist(p); return f && !p.ruht && !f.voraussichtlich && (new Date(f.datum) - heute) / 864e5 <= 30; }).length;
   $("z-geber").textContent = new Set(ALLE.map(p => p.foerdergeber)).size;
+  $("z-laufend").textContent = ALLE.filter(p => !p.ruht).length;
   for (const [k, v] of Object.entries(LAENDER)) $("land").append(new Option(v, k));
   chips($("wer"), WER, "wer", "radio");
   chips($("sparten"), SPARTEN, "sparten", "checkbox");
   chips($("arten"), ARTEN, "arten", "checkbox");
   chips($("schwerpunkte"), SCHWER, "schwerpunkte", "checkbox");
   laden();
+  schnellstartEinrichten();
   document.querySelectorAll('input[name="wer"]').forEach(i => i.addEventListener("pointerdown", () => { i.dataset.war = i.checked ? "1" : ""; }));
   $("bogen").addEventListener("input", e => { if (e.target.id === "land") regionenFuer($("land").value); update(); });
   $("bogen").addEventListener("submit", e => e.preventDefault());
