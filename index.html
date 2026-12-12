@@ -618,7 +618,7 @@ function suchtext(p) {
   return (p._text ||= [p.name, p.foerdergeber, p.kurzbeschreibung, p.hinweise || "", p.gebiet.beschreibung, p.region || "",
     ...p.sparten.map(s => SPARTEN[s] || ""), ...p.projektarten.map(a => ARTEN[a] || ""), ...p.schwerpunkte.map(s => SCHWER[s] || "")].join(" ").toLowerCase());
 }
-function trifft(text, such) { return such.some(s => s.length >= 4 ? text.includes(s) : new RegExp(`(^|[^a-zäöüß])${s}`).test(text)); }
+function trifft(text, such) { return such.some(s => s.length >= 4 ? text.includes(s) : new RegExp(`(^|[^a-zäöüß])${s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(text)); }
 
 // Benötigte Fördersumme: Passt die bekannte Spanne des Programms zum gewählten Bereich?
 // ja = überschneidet sich sicher, teil = Höchstsumme liegt unter dem Bedarf, unbekannt = keine (ausreichende) Angabe, nein = Mindestsumme liegt darüber
