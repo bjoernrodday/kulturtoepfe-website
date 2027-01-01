@@ -193,6 +193,8 @@ article.prog.ruht { opacity: 0.78; }
 
 .fakten { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.88rem; color: var(--muted); }
 .fakten b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.prog p.voraus { margin: 0; font-weight: 600; line-height: 1.4; max-width: 72ch; border-left: 3px solid var(--stamp); padding-left: 10px; }
+.frist-zeile .name .voraus { display: block; font-size: 0.84rem; line-height: 1.35; margin-top: 2px; }
 .prog p.kurz { margin: 0; max-width: 72ch; }
 .warum { font-size: 0.84rem; color: var(--muted); }
 .warum em { font-style: normal; color: var(--ink); background: var(--slate-soft); border-radius: 3px; padding: 0 4px; }
@@ -638,7 +640,7 @@ function stichworte(text) {
   });
 }
 function suchtext(p) {
-  return (p._text ||= [p.name, p.foerdergeber, p.kurzbeschreibung, p.hinweise || "", p.gebiet.beschreibung, p.region || "",
+  return (p._text ||= [p.name, p.foerdergeber, p.kurzbeschreibung, p.voraussetzung || "", p.hinweise || "", p.gebiet.beschreibung, p.region || "",
     ...p.sparten.map(s => SPARTEN[s] || ""), ...p.projektarten.map(a => ARTEN[a] || ""), ...p.schwerpunkte.map(s => SCHWER[s] || "")].join(" ").toLowerCase());
 }
 function trifft(text, such) { return such.some(s => s.length >= 4 ? text.includes(s) : new RegExp(`(^|[^a-zäöüß])${s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(text)); }
@@ -690,7 +692,8 @@ function bewerte(p, q) {
   }
   if (q.sparten.length) {
     const t = q.sparten.filter(s => p.sparten.includes(s));
-    if (t.length) { punkte += 4; grund.push(...t.map(s => SPARTEN[s])); }
+    // Je ausschließlicher ein Programm für die gewählte Sparte da ist, desto weiter oben
+    if (t.length) { punkte += 4 + 3 * t.length / p.sparten.length; grund.push(...t.map(s => SPARTEN[s])); }
     else if (p.sparten.includes("spartenuebergreifend") || !p.sparten.length) { punkte += 1; grund.push("spartenübergreifend"); }
     else return null;
   }
@@ -713,7 +716,10 @@ function bewerte(p, q) {
     if (!t.length) return null;
     punkte += 2 * t.length; grund.push(...t.map(w => `„${w.wort}“`));
   }
-  if (p.schwerpunkte.includes("grenzueberschreitend") && !q.schwer.includes("grenzueberschreitend")) pruefen.push("nur mit Partnern aus dem Ausland");
+  if (p.schwerpunkte.includes("grenzueberschreitend") && !q.schwer.includes("grenzueberschreitend")) {
+    punkte -= 1.5;
+    if (!p.voraussetzung) pruefen.push("nur mit Partnern aus dem Ausland");
+  }
   const f = naechsteFrist(p);
   if (f) { const tage = (new Date(f.datum) - heute) / 864e5; if (tage <= 120) punkte += 0.5; }
   if (p.ruht) punkte -= 5;
@@ -866,6 +872,7 @@ function karte(t) {
   titel.append(geber, el("h3", null, p.name));
   kopf.append(titel, stempel(t));
   a.append(kopf);
+  if (p.voraussetzung) a.append(el("p", "voraus", p.voraussetzung));
 
   const fakten = el("div", "fakten");
   const add = (k, v) => { const s = el("span"); s.append(k + " "); s.append(el("b", null, v)); fakten.append(s); };
@@ -969,6 +976,7 @@ function einstiegAngleichen(q, treffer) {
     const p = t.p, tage = Math.round((new Date(t.frist.datum) - heute) / 864e5);
     const a = el("a", "frist-zeile"); a.href = `#p-${p.id}`;
     const name = el("div", "name"); name.append(el("b", null, p.name), el("small", null, `${EBENE_KURZ[p.ebene] || p.ebene} · ${p.foerdergeber}`));
+    if (p.voraussetzung) name.append(el("span", "voraus", p.voraussetzung));
     const summe = el("div"); summe.append(el("span", "klein", "Fördersumme"));
     summe.append(p.summe_max != null ? el("span", "summe", `bis ${fmtEuro(p.summe_max)}`) : p.summe_min != null ? el("span", "summe", `ab ${fmtEuro(p.summe_min)}`) : el("span", "summe ohne", ART[p.foerderart] || "nicht veröffentlicht"));
     const frist = el("div"); frist.append(el("span", "klein", "Frist"), el("span", "datum", fmtDatum(t.frist.datum)),
