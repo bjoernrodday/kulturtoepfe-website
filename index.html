@@ -383,6 +383,75 @@ section.bald { padding-block: 34px 8px; display: grid; gap: 14px; }
   .filter-auf { display: inline-flex; font: inherit; font-weight: 700; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
   form.bogen:not(.offen) { display: none; }
 }
+/* Streifen für das Schwesterprojekt (ChatGPT, Vorschlag A „Der kurze Hinweis“, Björns Wahl 01.01.2027).
+   Die Zahl setzt tools/site.py beim Bauen. */
+.schwester {
+  --band: var(--st-jed-f);
+  --knopf-farbe: var(--calm);
+  --knopf-schrift: var(--surface);
+  margin-top: 20px;
+  border-radius: 22px;
+  background: var(--band);
+  color: var(--ink);
+  padding: 28px clamp(20px, 3.75vw, 48px);
+  display: grid;
+  grid-template-columns: minmax(150px, 18%) 1fr auto;
+  align-items: center;
+  gap: 18px clamp(20px, 2.5vw, 36px);
+  font: 1rem/1.4 var(--font-body);
+  overflow-wrap: anywhere;
+}
+.schwester .marke img { width: 100%; height: auto; display: block; }
+.schwester .marke .dunkel { display: none; }
+[data-theme="dark"] .schwester .marke .hell { display: none; }
+[data-theme="dark"] .schwester .marke .dunkel { display: block; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .schwester .marke .hell { display: none; }
+  html:not([data-theme]) .schwester .marke .dunkel { display: block; }
+}
+.schwester .hinweis {
+  padding-left: clamp(20px, 2.5vw, 36px);
+  border-left: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+}
+.schwester h2 {
+  margin: 0;
+  font: 800 clamp(1.35rem, 2vw, 1.65rem) / 1.12 var(--font-display);
+  text-wrap: balance;
+}
+.schwester p { margin: 5px 0 0; text-wrap: pretty; }
+.schwester .wege { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.schwester a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 12px;
+}
+.schwester .web { padding: 10px 18px; background: var(--knopf-farbe); color: var(--knopf-schrift); }
+.schwester .app { color: var(--ink); }
+.schwester .app img { border-radius: 10px; }
+.schwester .app svg { width: 13px; vertical-align: middle; margin-left: 3px; }
+.schwester small { display: block; font-size: .85rem; font-weight: 400; }
+.schwester a:hover, .schwester a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.schwester a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+@media (max-width: 1030px) {
+  .schwester { grid-template-columns: minmax(158px, 26%) 1fr; }
+  .schwester .marke { grid-row: span 2; }
+  .schwester .hinweis { padding-left: 0; border: 0; }
+}
+@media (max-width: 660px) {
+  .schwester { grid-template-columns: 1fr; gap: 14px; padding-block: 22px; }
+  .schwester .marke { width: min(185px, 80%); grid-row: auto; }
+}
+@media (max-width: 480px) {
+  .schwester .wege { gap: 12px; }
+  .schwester a { font-size: .94rem; gap: 7px; }
+  .schwester .web { padding-inline: 10px; }
+  .schwester .app img { width: 36px; height: 36px; border-radius: 8px; }
+  .schwester small { font-size: .8rem; }
+}
 </style>
 
 <div class="wrap">
@@ -430,6 +499,24 @@ section.bald { padding-block: 34px 8px; display: grid; gap: 14px; }
     <h2 id="entdecken">Entdecken nach Sparte</h2>
     <div class="kacheln" id="kacheln"></div>
   </header>
+
+  <section class="schwester" aria-label="Naturtöpfe">
+    <div class="marke">
+      <img class="hell" src="assets/schwester/logo-hell.svg" alt="Naturtöpfe" loading="lazy">
+      <img class="dunkel" src="assets/schwester/logo-dunkel.svg" alt="Naturtöpfe" loading="lazy">
+    </div>
+    <div class="hinweis">
+      <h2>Planst du ein Umweltprojekt?</h2>
+      <p><span id="schwester-zahl">212</span> Förderprogramme. Website und App sind kostenlos.</p>
+    </div>
+    <div class="wege">
+      <a class="web" target="_blank" rel="noopener" href="https://naturtoepfe.de/" aria-label="Zur Website von Naturtöpfe">Zur Website <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+      <a class="app" target="_blank" rel="noopener" href="https://apps.apple.com/de/app/id6848717148" aria-label="Naturtöpfe im App Store für iPhone und iPad">
+        <img src="assets/schwester/app-symbol.png" alt="" width="44" height="44" loading="lazy">
+        <span>App Store <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg><small>iPhone und iPad</small></span>
+      </a>
+    </div>
+  </section>
 
   <section class="bald" id="bald" aria-labelledby="bald-titel" hidden></section>
 
@@ -551,7 +638,7 @@ section.bald { padding-block: 34px 8px; display: grid; gap: 14px; }
     <p>Kulturtöpfe ist ein unverbindlicher Service. Für Richtigkeit, Vollständigkeit und Aktualität der Angaben wird keine Gewähr übernommen. Maßgeblich sind allein die Ausschreibungen und Richtlinien der Fördergeber, auf die jeder Eintrag verlinkt. Bitte prüfe Fristen, Fördersummen und Antragsberechtigung dort, bevor du einen Antrag schreibst.</p>
     <p>Förderung von Städten, Gemeinden und Landkreisen nimmt Kulturtöpfe bewusst nicht auf. Frag dafür beim Kulturamt vor Ort nach.</p>
     <p class="links"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="quellen.html">So entstehen die Daten</a> · <a href="mailto:apps@rodday.de?subject=Feedback%20zu%20Kulturt%C3%B6pfe">Feedback</a> · <a href="https://www.instagram.com/bjoern_rodday/" target="_blank" rel="noopener">Instagram</a></p>
-    <p>Weitere Projekte von Björn Rodday: <a href="https://naturtoepfe.de/" target="_blank" rel="noopener">Naturtöpfe</a> – Förderprogramme für Natur, Klima und Umwelt · <a href="https://apps.rodday.de/" target="_blank" rel="noopener">Apps von Björn Rodday</a> (Firmamentum, Morgenwärts) · <a href="https://kulturzettel-bayreuth.de/" target="_blank" rel="noopener">Kulturzettel</a> – Kulturtermine in Bayreuth</p>
+    <p>Weitere Projekte von Björn Rodday: <a href="https://apps.rodday.de/" target="_blank" rel="noopener">Apps von Björn Rodday</a> (Firmamentum, Morgenwärts) · <a href="https://kulturzettel-bayreuth.de/" target="_blank" rel="noopener">Kulturzettel</a> – Kulturtermine in Bayreuth</p>
   </footer>
 </div>
 <div class="springen"><a href="#ergebnisse" id="springen">Passende Programme ansehen</a><button type="button" id="springen-merk" hidden>Merkliste</button></div>
