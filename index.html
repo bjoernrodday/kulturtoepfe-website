@@ -299,6 +299,10 @@ article.prog.fk { display: block; padding: 0 16px; border-radius: 16px; font-fam
   .springen a { flex: 1; }
   #springen-merk { font: inherit; font-weight: 700; color: var(--accent); background: var(--surface); border: 1px solid var(--accent); border-radius: var(--r); padding: 10px 14px; }
   .springen a { display: block; text-align: center; background: var(--accent); color: var(--surface); border-radius: var(--r); padding: 10px; text-decoration: none; font-weight: 700; }
+  /* In der Trefferliste ist der Sprungknopf überflüssig; die Merkliste bleibt erreichbar */
+  .springen.in-liste #springen { display: none; }
+  .springen.in-liste #springen-merk { flex: 1; }
+  .springen.in-liste:has(#springen-merk[hidden]) { display: none; }
   footer.seite { padding-bottom: 96px; }
 }
 /* Merkliste */
@@ -996,6 +1000,10 @@ function merkEinrichten() {
   merkZaehler();
   $("merk-auf").addEventListener("click", () => merkOeffnen([...merk], false));
   $("springen-merk").addEventListener("click", () => merkOeffnen([...merk], false));
+  // Sprungknopf ausblenden, sobald die Trefferliste im Bild ist (und auch darunter, bis zum Seitenende)
+  if ("IntersectionObserver" in window) new IntersectionObserver(e => {
+    document.querySelector(".springen").classList.toggle("in-liste", e[e.length - 1].isIntersecting);
+  }, { rootMargin: "1000000px 0px -40% 0px" }).observe($("ergebnisse"));
   $("merk-zu").addEventListener("click", merkSchliessen);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("merk").hidden) merkSchliessen(); });
   $("merk-drucken").addEventListener("click", () => window.print());
